@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habby — Visual Designer & Brand Architect | Uganda</title>
+  <meta name="description" content="Habby is a Ugandan visual designer crafting high-impact brand identities, UI/UX experiences, packaging and editorial design." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-deep: #06060b;
+      --bg-card: rgba(17, 17, 28, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8f8fc;
+      --text-muted: #a4a7bc;
+      --accent-1: #ff4d8d;
+      --accent-2: #7c3aed;
+      --accent-3: #06b6d4;
+      --accent-4: #f59e0b;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* BREATHING MIXED COLOR BACKGROUND */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(6, 182, 212, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(255, 77, 141, 0.16), transparent 45%),
+        #06060b;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.55;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: linear-gradient(135deg, #ff4d8d, #7c3aed);
+      top: -120px;
+      left: -100px;
+      animation: breathe1 11s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 560px;
+      height: 560px;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      top: 20%;
+      right: -160px;
+      animation: breathe2 13s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 460px;
+      height: 460px;
+      background: linear-gradient(135deg, #f59e0b, #ff4d8d);
+      bottom: -120px;
+      left: 25%;
+      animation: breathe3 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes breathe1 {
+      0%   { transform: translate(0, 0) scale(1); opacity: 0.45; }
+      50%  { transform: translate(70px, 50px) scale(1.18); opacity: 0.78; }
+      100% { transform: translate(-30px, 80px) scale(1.05); opacity: 0.55; }
+    }
+    @keyframes breathe2 {
+      0%   { transform: translate(0, 0) scale(1.05); opacity: 0.5; }
+      50%  { transform: translate(-90px, 60px) scale(0.9); opacity: 0.82; }
+      100% { transform: translate(-40px, -50px) scale(1.2); opacity: 0.6; }
+    }
+    @keyframes breathe3 {
+      0%   { transform: translate(0, 0) scale(1); opacity: 0.4; }
+      50%  { transform: translate(80px, -60px) scale(1.15); opacity: 0.75; }
+      100% { transform: translate(-50px, -20px) scale(0.95); opacity: 0.5; }
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(6, 6, 11, 0.76);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      background-size: 200% 200%;
+      animation: gradientShift 7s ease infinite;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+    }
+
+    .brand-text {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.7rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+      transition: width 0.28s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.62rem 1.25rem !important;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff !important;
+      font-weight: 600 !important;
+      box-shadow: 0 8px 24px rgba(255, 77, 141, 0.3);
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* HERO */
+    .hero {
+      padding-top: 4.2rem;
+      padding-bottom: 4.2rem;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 3.2rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #d6d8e7;
+      margin-bottom: 1.3rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 12px #10b981;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5vw, 4.25rem);
+      line-height: 1.09;
+      font-weight: 700;
+      margin-bottom: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #ff4d8d 0%, #c084fc 45%, #38bdf8 85%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 6s ease infinite;
+      font-style: italic;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.86rem 1.6rem;
+      border-radius: 999px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+      font-family: var(--font-sans);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 12px 30px -6px rgba(255, 77, 141, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px -4px rgba(124, 58, 237, 0.55);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.11);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .stat-box span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* HERO VISUAL WITH ILLUSTRATION */
+    .hero-visual {
+      position: relative;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.78);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .hero-art-frame {
+      width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 1.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+      background: linear-gradient(135deg, #1b1233, #0c2338);
+    }
+
+    .hero-art-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .profile-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-card .role {
+      font-size: 0.82rem;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .profile-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.3rem;
+    }
+
+    .tool-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+    }
+
+    .tool-chip {
+      padding: 0.32rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 0.76rem;
+      color: #d5d8eb;
+    }
+
+    /* TICKER */
+    .ticker-wrap {
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.02);
+      overflow: hidden;
+      padding: 0.85rem 0;
+    }
+
+    .ticker {
+      display: flex;
+      gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 24s linear infinite;
+      width: max-content;
+    }
+
+    .ticker span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .ticker i {
+      color: var(--accent-1);
+      font-size: 0.52rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SECTION HEADINGS */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.4rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-3);
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 420px;
+      font-size: 0.95rem;
+    }
+
+    /* PILLARS WITH ILLUSTRATIONS */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 1.2rem 1.2rem 1.5rem;
+      backdrop-filter: blur(14px);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255, 77, 141, 0.45);
+      box-shadow: 0 20px 40px -12px rgba(124, 58, 237, 0.35);
+    }
+
+    .pillar-art {
+      width: 100%;
+      height: 116px;
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pillar-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* WORKS / ILLUSTRATED PORTFOLIO */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.62rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1.12rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s;
+      font-family: var(--font-sans);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px -4px rgba(255, 77, 141, 0.45);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.55rem;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(6, 182, 212, 0.48);
+      box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.82);
+    }
+
+    .work-thumb {
+      height: 215px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .work-card:hover .work-thumb svg {
+      transform: scale(1.06);
+    }
+
+    .work-body {
+      padding: 1.4rem 1.45rem 1.6rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-3);
+      font-weight: 600;
+      margin-bottom: 0.42rem;
+    }
+
+    .work-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-body p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+      flex: 1;
+    }
+
+    .work-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .work-link i {
+      color: var(--accent-1);
+      transition: transform 0.2s;
+    }
+
+    .work-card:hover .work-link i {
+      transform: translateX(5px);
+    }
+
+    /* PROCESS */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 1.55rem;
+    }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff4d8d, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card h4 {
+      font-size: 1.02rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* CONTACT SECTION */
+    .contact-wrap {
+      background: linear-gradient(135deg, rgba(255, 77, 141, 0.1), rgba(124, 58, 237, 0.12), rgba(6, 182, 212, 0.1));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 32px;
+      padding: 3rem 2.4rem;
+      backdrop-filter: blur(20px);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.4vw, 2.75rem);
+      margin-bottom: 0.85rem;
+    }
+
+    .contact-info p {
+      color: #d0d4e8;
+      margin-bottom: 1.8rem;
+      max-width: 460px;
+    }
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .contact-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 1.35rem;
+      border-radius: 18px;
+      background: rgba(10, 10, 18, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+      color: #fff;
+      transition: all 0.25s ease;
+    }
+
+    .contact-btn:hover {
+      transform: translateX(6px);
+      border-color: rgba(255, 77, 141, 0.55);
+      background: rgba(24, 20, 38, 0.9);
+    }
+
+    .contact-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .contact-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .ic-phone { background: rgba(255, 77, 141, 0.18); color: #ff6b9d; }
+    .ic-mail  { background: rgba(6, 182, 212, 0.18); color: #38bdf8; }
+    .ic-wa    { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+
+    .contact-btn small {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .contact-btn strong {
+      font-size: 0.98rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .mini-form {
+      background: rgba(10, 10, 18, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 22px;
+      padding: 1.75rem;
+    }
+
+    .mini-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent-3);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 95px;
+    }
+
+    footer {
+      border-top: 1px solid var(--glass-border);
+      padding: 2rem 0;
+      margin-top: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 10, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 560px;
+      width: 100%;
+      background: #12121f;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 1.8rem;
+      position: relative;
+      animation: popIn 0.25s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-art {
+      width: 100%;
+      height: 170px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .modal-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      margin: 0.6rem 0 0.5rem;
+    }
+
+    .modal-box p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #181828;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s ease, opacity 0.3s;
+      opacity: 0;
+      z-index: 300;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 2.4rem; }
+      .pillars-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .works-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: rgba(10, 10, 18, 0.97);
+        border-bottom: 1px solid var(--glass-border);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.2rem;
+      }
+      .nav-links.open { display: flex; }
+      .mobile-menu-btn { display: block; }
+      .pillars-grid, .process-grid, .works-grid { grid-template-columns: 1fr; }
+      .contact-wrap { padding: 2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BREATHING COLOR ORBS -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <div class="brand-mark">H</div>
+        <div class="brand-text">
+          Habby
+          <span>Visual Designer · UG</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-btn" id="menuBtn" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#works">Selected Works</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact" class="nav-cta"><i class="fas fa-paper-plane"></i> Hire Habby</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Available for Brand & Digital Design Projects
+        </div>
+
+        <h1>
+          Designing brands that <span class="gradient-text">breathe</span> & command attention.
+        </h1>
+
+        <p class="hero-lead">
+          I’m <strong>Habby</strong>, a Ugandan visual designer crafting bold identities, high-converting interfaces, and editorial systems where color, rhythm, and clarity work together.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#works" class="btn btn-primary">
+            <i class="fas fa-layer-group"></i> Explore Selected Works
+          </a>
+          <a href="https://wa.me/256709085621?text=Hello%20Habby%2C%20I%27d%20love%20to%20discuss%20a%20design%20project." target="_blank" rel="noopener" class="btn btn-glass">
+            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong>5+</strong>
+            <span>Years Craft</span>
+          </div>
+          <div class="stat-box">
+            <strong>60+</strong>
+            <span>Brands Shaped</span>
+          </div>
+          <div class="stat-box">
+            <strong>100%</strong>
+            <span>Pixel Precision</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO VISUAL WITH REAL ILLUSTRATION -->
+      <div class="hero-visual">
+        <div class="profile-card">
+          <div class="hero-art-frame">
+            <!-- Custom SVG: Designer workspace, color swatches, screen & Uganda warmth -->
+            <svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Designer studio illustration">
+              <defs>
+                <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2a1154"/>
+                  <stop offset="50%" stop-color="#161436"/>
+                  <stop offset="100%" stop-color="#07263b"/>
+                </linearGradient>
+                <linearGradient id="swatch1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff4d8d"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+                <linearGradient id="swatch2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#06b6d4"/>
+                  <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+                <linearGradient id="swatch3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#ff4d8d"/>
+                </linearGradient>
+              </defs>
+              <rect width="420" height="230" fill="url(#heroBg)"/>
+              <!-- Soft grid lines -->
+              <g stroke="#ffffff" stroke-opacity="0.06" stroke-width="1">
+                <line x1="0" y1="58" x2="420" y2="58"/>
+                <line x1="0" y1="115" x2="420" y2="115"/>
+                <line x1="0" y1="172" x2="420" y2="172"/>
+                <line x1="105" y1="0" x2="105" y2="230"/>
+                <line x1="210" y1="0" x2="210" y2="230"/>
+                <line x1="315" y1="0" x2="315" y2="230"/>
+              </g>
+              <!-- Monitor -->
+              <rect x="95" y="42" width="230" height="138" rx="14" fill="#0d0d1a" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2"/>
+              <rect x="107" y="54" width="206" height="114" rx="8" fill="#14142a"/>
+              <!-- UI inside monitor -->
+              <rect x="120" y="68" width="72" height="52" rx="8" fill="url(#swatch1)"/>
+              <rect x="202" y="68" width="98" height="20" rx="6" fill="#ffffff" fill-opacity="0.2"/>
+              <rect x="202" y="96" width="76" height="12" rx="6" fill="#06b6d4" fill-opacity="0.65"/>
+              <rect x="202" y="116" width="54" height="12" rx="6" fill="#ff4d8d" fill-opacity="0.65"/>
+              <rect x="120" y="132" width="180" height="24" rx="7" fill="#ffffff" fill-opacity="0.1"/>
+              <!-- Monitor stand -->
+              <rect x="190" y="180" width="40" height="14" fill="#1c1c36"/>
+              <rect x="160" y="194" width="100" height="7" rx="3.5" fill="#26264a"/>
+              <!-- Floating color swatches / cards -->
+              <rect x="24" y="82" width="56" height="78" rx="12" fill="url(#swatch2)" transform="rotate(-8 52 121)"/>
+              <rect x="336" y="76" width="56" height="78" rx="12" fill="url(#swatch3)" transform="rotate(9 364 115)"/>
+              <!-- Pen tool bezier vector curve -->
+              <path d="M42 196 C 120 140, 280 160, 378 186" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 5"/>
+              <circle cx="42" cy="196" r="5" fill="#ff4d8d"/>
+              <circle cx="378" cy="186" r="5" fill="#06b6d4"/>
+            </svg>
+          </div>
+
+          <h3>Habby</h3>
+          <div class="role">Lead Brand & UI/UX Designer</div>
+          <p>
+            Based in Kampala, Uganda — collaborating with founders and creative teams worldwide. My signature approach blends expressive color theory with disciplined typography.
+          </p>
+          <div class="tool-chips">
+            <span class="tool-chip">Brand Identity</span>
+            <span class="tool-chip">Figma</span>
+            <span class="tool-chip">UI / UX</span>
+            <span class="tool-chip">Art Direction</span>
+            <span class="tool-chip">Typography</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker">
+      <span>Brand Architecture <i class="fas fa-circle"></i></span>
+      <span>UI/UX Systems <i class="fas fa-circle"></i></span>
+      <span>Editorial Layout <i class="fas fa-circle"></i></span>
+      <span>Packaging Design <i class="fas fa-circle"></i></span>
+      <span>Motion & Visual Rhythm <i class="fas fa-circle"></i></span>
+      <span>Kampala · Uganda <i class="fas fa-circle"></i></span>
+      <span>Brand Architecture <i class="fas fa-circle"></i></span>
+      <span>UI/UX Systems <i class="fas fa-circle"></i></span>
+      <span>Editorial Layout <i class="fas fa-circle"></i></span>
+      <span>Packaging Design <i class="fas fa-circle"></i></span>
+      <span>Motion & Visual Rhythm <i class="fas fa-circle"></i></span>
+      <span>Kampala · Uganda <i class="fas fa-circle"></i></span>
+    </div>
+  </div>
+
+  <!-- EXPERTISE / PILLARS WITH MATCHING ILLUSTRATIONS -->
+  <section id="expertise" class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Signature Standard</span>
+        <h2>Why Habby leads in design</h2>
+      </div>
+      <p>Every project is built on four pillars that turn ordinary visuals into memorable brand experiences.</p>
+    </div>
+
+    <div class="pillars-grid">
+      <!-- Pillar 1: Color Theory -->
+      <article class="pillar-card">
+        <div class="pillar-art">
+          <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" aria-label="Color wheel and swatches">
+            <defs>
+              <linearGradient id="p1g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#210f42"/>
+                <stop offset="100%" stop-color="#0d1b2a"/>
+              </linearGradient>
+            </defs>
+            <rect width="260" height="120" fill="url(#p1g)"/>
+            <circle cx="78" cy="60" r="34" fill="none" stroke="#ff4d8d" stroke-width="10" stroke-dasharray="42 10"/>
+            <circle cx="78" cy="60" r="22" fill="none" stroke="#06b6d4" stroke-width="10" stroke-dasharray="30 10"/>
+            <circle cx="78" cy="60" r="10" fill="#f59e0b"/>
+            <rect x="142" y="24" width="86" height="20" rx="10" fill="#ff4d8d"/>
+            <rect x="142" y="50" width="86" height="20" rx="10" fill="#7c3aed"/>
+            <rect x="142" y="76" width="86" height="20" rx="10" fill="#06b6d4"/>
+          </svg>
+        </div>
+        <h3>Breathing Color Theory</h3>
+        <p>Dynamic palettes engineered for contrast, mood, and emotional resonance across screens and print.</p>
+      </article>
+
+      <!-- Pillar 2: Typography -->
+      <article class="pillar-card">
+        <div class="pillar-art">
+          <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" aria-label="Typography specimen">
+            <defs>
+              <linearGradient id="p2g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2b1238"/>
+                <stop offset="100%" stop-color="#0b2233"/>
+              </linearGradient>
+            </defs>
+            <rect width="260" height="120" fill="url(#p2g)"/>
+            <text x="28" y="84" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#ffffff" fill-opacity="0.92">Aa</text>
+            <line x1="140" y1="28" x2="140" y2="94" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5"/>
+            <rect x="158" y="30" width="76" height="9" rx="4.5" fill="#ff4d8d"/>
+            <rect x="158" y="48" width="58" height="9" rx="4.5" fill="#ffffff" fill-opacity="0.45"/>
+            <rect x="158" y="66" width="70" height="9" rx="4.5" fill="#38bdf8"/>
+            <rect x="158" y="84" width="42" height="9" rx="4.5" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <h3>Editorial Typography</h3>
+        <p>Pairing expressive display serifs with crisp geometric sans-serifs for effortless hierarchy.</p>
+      </article>
+
+      <!-- Pillar 3: UI Systems -->
+      <article class="pillar-card">
+        <div class="pillar-art">
+          <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" aria-label="Modular UI components">
+            <defs>
+              <linearGradient id="p3g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#141c38"/>
+                <stop offset="100%" stop-color="#261136"/>
+              </linearGradient>
+            </defs>
+            <rect width="260" height="120" fill="url(#p3g)"/>
+            <rect x="26" y="22" width="90" height="76" rx="12" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22"/>
+            <rect x="38" y="34" width="40" height="8" rx="4" fill="#ff4d8d"/>
+            <rect x="38" y="50" width="66" height="6" rx="3" fill="#ffffff" fill-opacity="0.3"/>
+            <rect x="38" y="64" width="54" height="6" rx="3" fill="#ffffff" fill-opacity="0.3"/>
+            <rect x="134" y="22" width="100" height="34" rx="10" fill="#7c3aed" fill-opacity="0.75"/>
+            <rect x="134" y="64" width="46" height="34" rx="10" fill="#06b6d4" fill-opacity="0.8"/>
+            <rect x="188" y="64" width="46" height="34" rx="10" fill="#f59e0b" fill-opacity="0.8"/>
+          </svg>
+        </div>
+        <h3>Modular UI Systems</h3>
+        <p>Scalable component libraries and micro-interactions that feel intuitive on every device.</p>
+      </article>
+
+      <!-- Pillar 4: Ugandan Craft -->
+      <article class="pillar-card">
+        <div class="pillar-art">
+          <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg" aria-label="Ugandan heritage pattern and globe">
+            <defs>
+              <linearGradient id="p4g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2a1228"/>
+                <stop offset="100%" stop-color="#0a2430"/>
+              </linearGradient>
+            </defs>
+            <rect width="260" height="120" fill="url(#p4g)"/>
+            <!-- Woven pattern strips -->
+            <rect x="24" y="24" width="122" height="22" rx="6" fill="#f59e0b"/>
+            <rect x="24" y="50" width="122" height="22" rx="6" fill="#ff4d8d"/>
+            <rect x="24" y="76" width="122" height="22" rx="6" fill="#06b6d4"/>
+            <!-- Globe / Pearl of Africa emblem -->
+            <circle cx="194" cy="60" r="34" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+            <ellipse cx="194" cy="60" rx="15" ry="34" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5"/>
+            <line x1="160" y1="60" x2="228" y2="60" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5"/>
+            <circle cx="194" cy="60" r="8" fill="#ff4d8d"/>
+          </svg>
+        </div>
+        <h3>Ugandan Craft, Global Polish</h3>
+        <p>Rich cultural warmth fused with international studio discipline and pixel-tight execution.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SELECTED WORKS WITH MATCHING REAL ILLUSTRATIONS -->
+  <section id="works" class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Portfolio Showcase</span>
+        <h2>Selected works & case studies</h2>
+      </div>
+      <p>Click any project card to preview the creative direction. Filter by discipline below.</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="brand">Brand Identity</button>
+      <button class="filter-btn" data-filter="ui">UI / UX</button>
+      <button class="filter-btn" data-filter="print">Editorial & Print</button>
+    </div>
+
+    <div class="works-grid" id="worksGrid">
+
+      <!-- WORK 1: Botanical Skincare (matching SVG) -->
+      <article class="work-card" data-category="brand"
+        data-title="Nile Botanica — Heritage Beauty Brand"
+        data-desc="A full visual identity blending Ugandan botanical patterns with modern luxury packaging, custom wordmark, and breathing fuchsia-emerald palette.">
+        <div class="work-thumb">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-label="Botanical skincare bottle illustration">
+            <defs>
+              <linearGradient id="w1bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff4d8d"/>
+                <stop offset="100%" stop-color="#5b21b6"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#w1bg)"/>
+            <!-- Leaves -->
+            <path d="M80 150 C 50 110, 95 70, 135 100 C 125 140, 105 165, 80 150Z" fill="#ffffff" fill-opacity="0.22"/>
+            <path d="M315 155 C 350 115, 305 70, 265 105 C 275 145, 290 170, 315 155Z" fill="#ffffff" fill-opacity="0.22"/>
+            <!-- Bottle -->
+            <rect x="155" y="58" width="90" height="130" rx="18" fill="#150d26" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.5"/>
+            <rect x="178" y="30" width="44" height="28" rx="6" fill="#f59e0b"/>
+            <rect x="172" y="96" width="56" height="42" rx="8" fill="#ff4d8d" fill-opacity="0.9"/>
+            <text x="200" y="123" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="16" font-weight="700">NILE</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-tag">Brand Identity · Packaging</div>
+          <h3>Nile Botanica</h3>
+          <p>Luxury organic skincare identity inspired by the Nile basin with custom typography and packaging.</p>
+          <span class="work-link">View Case Study <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </article>
+
+      <!-- WORK 2: Fintech Mobile App (matching SVG) -->
+      <article class="work-card" data-category="ui"
+        data-title="PulsePay — Fintech Mobile App"
+        data-desc="A dark-glass mobile banking experience designed for East African SMEs with instant transfers, breathing gradient cards, and effortless onboarding.">
+        <div class="work-thumb">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-label="Fintech mobile app screen illustration">
+            <defs>
+              <linearGradient id="w2bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#06b6d4"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#w2bg)"/>
+            <!-- Phone -->
+            <rect x="130" y="22" width="140" height="180" rx="24" fill="#0b1020" stroke="#ffffff" stroke-opacity="0.75" stroke-width="3"/>
+            <rect x="142" y="38" width="116" height="150" rx="14" fill="#141c34"/>
+            <!-- Balance card -->
+            <rect x="152" y="50" width="96" height="46" rx="10" fill="#7c3aed"/>
+            <rect x="162" y="62" width="42" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.65"/>
+            <rect x="162" y="76" width="64" height="10" rx="4" fill="#ffffff"/>
+            <!-- Actions -->
+            <rect x="152" y="108" width="44" height="28" rx="8" fill="#06b6d4" fill-opacity="0.85"/>
+            <rect x="204" y="108" width="44" height="28" rx="8" fill="#ff4d8d" fill-opacity="0.85"/>
+            <rect x="152" y="146" width="96" height="10" rx="5" fill="#ffffff" fill-opacity="0.22"/>
+            <rect x="152" y="164" width="72" height="10" rx="5" fill="#ffffff" fill-opacity="0.15"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-tag">UI / UX · Mobile Product</div>
+          <h3>PulsePay Fintech</h3>
+          <p>Frictionless dark-mode wallet UI with custom iconography and high-trust financial flows.</p>
+          <span class="work-link">View Case Study <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </article>
+
+      <!-- WORK 3: Editorial Magazine (matching SVG) -->
+      <article class="work-card" data-category="print"
+        data-title="Kampala Arts Quarterly — Editorial System"
+        data-desc="An editorial grid and cover architecture for East Africa's leading contemporary arts journal, balancing bold serif headlines with asymmetric photo crops.">
+        <div class="work-thumb">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-label="Open editorial magazine illustration">
+            <defs>
+              <linearGradient id="w3bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#be185d"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#w3bg)"/>
+            <!-- Open magazine spread -->
+            <rect x="70" y="34" width="260" height="156" rx="10" fill="#140f24" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
+            <line x1="200" y1="34" x2="200" y2="190" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+            <!-- Left page -->
+            <rect x="88" y="50" width="94" height="72" rx="6" fill="#ff4d8d" fill-opacity="0.85"/>
+            <text x="135" y="94" text-anchor="middle" fill="#fff" font-family="Georgia, serif" font-size="24" font-weight="700">ART</text>
+            <rect x="88" y="132" width="94" height="8" rx="4" fill="#ffffff" fill-opacity="0.45"/>
+            <rect x="88" y="148" width="72" height="8" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+            <!-- Right page -->
+            <rect x="218" y="50" width="94" height="14" rx="4" fill="#38bdf8"/>
+            <rect x="218" y="74" width="94" height="8" rx="4" fill="#ffffff" fill-opacity="0.4"/>
+            <rect x="218" y="90" width="80" height="8" rx="4" fill="#ffffff" fill-opacity="0.4"/>
+            <rect x="218" y="114" width="94" height="54" rx="6" fill="#f59e0b" fill-opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-tag">Editorial · Art Direction</div>
+          <h3>Kampala Arts Quarterly</h3>
+          <p>Print and digital editorial grid celebrating East African contemporary creatives.</p>
+          <span class="work-link">View Case Study <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </article>
+
+      <!-- WORK 4: Coffee Packaging (matching SVG) -->
+      <article class="work-card" data-category="brand"
+        data-title="Savannah Roast — Specialty Coffee"
+        data-desc="Warm, sun-drenched identity for a single-origin Ugandan coffee roaster, including bag illustrations, retail signage, and social launch kit.">
+        <div class="work-thumb">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-label="Specialty coffee bag illustration">
+            <defs>
+              <linearGradient id="w4bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#0e7490"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#w4bg)"/>
+            <!-- Coffee bag -->
+            <path d="M140 58 L260 58 L248 188 L152 188 Z" fill="#1b1228" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2.5"/>
+            <rect x="150" y="40" width="100" height="20" rx="5" fill="#f59e0b"/>
+            <!-- Label -->
+            <rect x="162" y="84" width="76" height="72" rx="8" fill="#ff4d8d" fill-opacity="0.9"/>
+            <circle cx="200" cy="114" r="18" fill="#fff" fill-opacity="0.92"/>
+            <!-- Coffee bean shape -->
+            <ellipse cx="200" cy="114" rx="9" ry="13" fill="#3b1d12" transform="rotate(-20 200 114)"/>
+            <path d="M200 102 C 195 114, 205 114, 200 126" stroke="#f59e0b" stroke-width="2" fill="none"/>
+            <text x="200" y="146" text-anchor="middle" fill="#fff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700">SAVANNAH</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-tag">Brand Identity · Retail</div>
+          <h3>Savannah Roast</h3>
+          <p>Single-origin Ugandan coffee brand with rich amber-rose palette and illustrated bags.</p>
+          <span class="work-link">View Case Study <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </article>
+
+      <!-- WORK 5: SaaS Dashboard (matching SVG) -->
+      <article class="work-card" data-category="ui"
+        data-title="StudioFlow — Creative Agency Dashboard"
+        data-desc="A web application interface helping design agencies track briefs, color palettes, and client approvals in real time.">
+        <div class="work-thumb">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-label="Creative dashboard interface illustration">
+            <defs>
+              <linearGradient id="w5bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8b5cf6"/>
+                <stop offset="100%" stop-color="#ec4899"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#w5bg)"/>
+            <!-- Browser window -->
+            <rect x="52" y="34" width="296" height="152" rx="14" fill="#121022" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2"/>
+            <rect x="52" y="34" width="296" height="26" rx="14" fill="#1c1938"/>
+            <circle cx="72" cy="47" r="4" fill="#ff4d8d"/>
+            <circle cx="86" cy="47" r="4" fill="#f59e0b"/>
+            <circle cx="100" cy="47" r="4" fill="#10b981"/>
+            <!-- Sidebar -->
+            <rect x="66" y="74" width="56" height="96" rx="8" fill="#ffffff" fill-opacity="0.08"/>
+            <!-- Main widgets -->
+            <rect x="134" y="74" width="96" height="44" rx="8" fill="#06b6d4" fill-opacity="0.8"/>
+            <rect x="240" y="74" width="94" height="44" rx="8" fill="#ff4d8d" fill-opacity="0.85"/>
+            <rect x="134" y="128" width="200" height="42" rx="8" fill="#ffffff" fill-opacity="0.12"/>
+            <!-- Chart bars -->
+            <rect x="150" y="146" width="14" height="16" rx="3" fill="#38bdf8"/>
+            <rect x="172" y="138" width="14" height="24" rx="3" fill="#ff4d8d"/>
+            <rect x="194" y="142" width="14" height="20" rx="3" fill="#f59e0b"/>
+            <rect x="216" y="134" width="14" height="28" rx="3" fill="#10b981"/>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-tag">UI / UX · SaaS Dashboard</div>
+          <h3>StudioFlow OS</h3>
+          <p>Web platform for creative teams featuring modular widgets and breathing live-preview states.</p>
+          <span class="work-link">View Case Study <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </article>
+
+      <!-- WORK 6: Cultural Poster Series (matching SVG) -->
+      <article class="work-card" data-category="print"
+        data-title="Pearl of Africa Poster Series"
+        data-desc="A limited-run cultural poster series exploring Ugandan landmarks through geometric color gradients and layered typography.">
+        <div class="work-thumb">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-label="Geometric cultural poster illustration">
+            <defs>
+              <linearGradient id="w6bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f43f5e"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#w6bg)"/>
+            <!-- Poster frame -->
+            <rect x="92" y="24" width="216" height="172" rx="8" fill="#120d20" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2"/>
+            <!-- Sun / pearl circle -->
+            <circle cx="200" cy="92" r="42" fill="#f59e0b"/>
+            <circle cx="200" cy="92" r="28" fill="#ff4d8d"/>
+            <circle cx="200" cy="92" r="14" fill="#06b6d4"/>
+            <!-- Hills / horizon -->
+            <path d="M92 164 Q 150 118 200 150 T 308 142 L 308 196 L 92 196 Z" fill="#2a1654"/>
+            <text x="200" y="182" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="3">PEARL OF AFRICA</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <div class="work-tag">Print · Poster Series</div>
+          <h3>Pearl of Africa Series</h3>
+          <p>Collectible cultural posters mixing geometric shapes with vibrant breathing gradients.</p>
+          <span class="work-link">View Case Study <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">How We Collaborate</span>
+        <h2>A calm, structured design process</h2>
+      </div>
+      <p>Clear milestones from first discovery call to final handoff files.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h4>Discovery & Strategy</h4>
+        <p>We align on your brand personality, audience, and visual goals.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h4>Art Direction</h4>
+        <p>Moodboards, color breathing systems, and typography pairings.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h4>Design & Polish</h4>
+        <p>High-fidelity layouts, prototypes, and pixel-tight refinements.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <h4>Launch Handoff</h4>
+        <p>Organized assets, design tokens, and production-ready files.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION WITH UPDATED NUMBER +256-709-085-621 -->
+  <section id="contact" class="container">
+    <div class="contact-wrap">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="eyebrow">Direct Line to Habby</span>
+          <h2>Let’s build something unforgettable.</h2>
+          <p>
+            Tap any contact card below to call, email, or start a WhatsApp conversation directly with Habby in Uganda.
+          </p>
+
+          <div class="contact-cards">
+            <!-- Direct Call/SMS Link (UPDATED) -->
+            <a href="tel:+256709085621" class="contact-btn">
+              <div class="contact-btn-left">
+                <div class="contact-icon ic-phone"><i class="fas fa-phone-volume"></i></div>
+                <div>
+                  <small>Call / SMS Direct</small>
+                  <strong>+256 709 085 621</strong>
+                </div>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square arrow"></i>
+            </a>
+
+            <!-- Direct Email Link -->
+            <a href="mailto:pixelshakur250@gmail.com?subject=Design%20Project%20Inquiry%20for%20Habby" class="contact-btn">
+              <div class="contact-btn-left">
+                <div class="contact-icon ic-mail"><i class="fas fa-envelope-open-text"></i></div>
+                <div>
+                  <small>Email Direct</small>
+                  <strong>pixelshakur250@gmail.com</strong>
+                </div>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square arrow"></i>
+            </a>
+
+            <!-- Direct WhatsApp Link (UPDATED) -->
+            <a href="https://wa.me/256709085621?text=Hello%20Habby%2C%20I%20found%20your%20portfolio%20and%20would%20love%20to%20work%20with%20you." target="_blank" rel="noopener" class="contact-btn">
+              <div class="contact-btn-left">
+                <div class="contact-icon ic-wa"><i class="fab fa-whatsapp"></i></div>
+                <div>
+                  <small>WhatsApp Instant Chat</small>
+                  <strong>+256 709 085 621</strong>
+                </div>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square arrow"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Brief Form -->
+        <div class="mini-form">
+          <h3>Send a quick brief</h3>
+          <form id="briefForm">
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" placeholder="e.g. Sarah Namara" required />
+            </div>
+            <div class="form-group">
+              <label for="senderProject">Project Type</label>
+              <input type="text" id="senderProject" placeholder="Brand Identity, UI/UX, Packaging..." required />
+            </div>
+            <div class="form-group">
+              <label for="senderMsg">Project Details</label>
+              <textarea id="senderMsg" placeholder="Tell Habby about your vision, timeline, and goals..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              <i class="fas fa-paper-plane"></i> Send via WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>
+        © <span id="year"></span> <strong>Habby</strong> · Visual Designer (Uganda) ·
+        <a href="tel:+256709085621">+256 709 085 621</a> ·
+        <a href="mailto:pixelshakur250@gmail.com">pixelshakur250@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="workModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close preview">
+        <i class="fas fa-xmark"></i>
+      </button>
+      <div class="modal-art" id="modalArt"></div>
+      <span class="eyebrow">Case Study Preview</span>
+      <h3 id="modalTitle">Project Title</h3>
+      <p id="modalDesc">Project description goes here.</p>
+      <a href="https://wa.me/256709085621?text=Hi%20Habby%2C%20I%20loved%20your%20case%20study%20and%20want%20something%20similar." target="_blank" rel="noopener" class="btn btn-primary">
+        <i class="fab fa-whatsapp"></i> Request Similar Design
+      </a>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Message prepared!</div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile nav
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Filter works
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('.work-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        workCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Lightbox modal with matching illustration copied
+    const modal = document.getElementById('workModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalArt = document.getElementById('modalArt');
+    const modalClose = document.getElementById('modalClose');
+
+    workCards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalTitle.textContent = card.dataset.title;
+        modalDesc.textContent = card.dataset.desc;
+        const svg = card.querySelector('.work-thumb svg');
+        modalArt.innerHTML = svg ? svg.outerHTML : '';
+        modal.classList.add('open');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    // Brief form -> WhatsApp with new number
+    const briefForm = document.getElementById('briefForm');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    briefForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const project = document.getElementById('senderProject').value.trim();
+      const msg = document.getElementById('senderMsg').value.trim();
+      const text = `Hello Habby! My name is ${name}. Project type: ${project}. Details: ${msg}`;
+      const waUrl = `https://wa.me/256709085621?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank');
+      showToast('Opening WhatsApp with your project brief...');
+      briefForm.reset();
+    });
+  </script>
+</body>
+</html>
